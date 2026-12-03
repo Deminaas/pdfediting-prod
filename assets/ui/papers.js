@@ -1,0 +1,1 @@
+window.folioPaper=e=>{const a=/^(u\d+)p([1-9]\d*)$/.exec(e);return a?'<span class="folio-sheet pick-paper" data-local-source="'+a[1]+'" data-original-page="'+a[2]+'"><span class="pick-leaf"><i data-lucide="file-text" aria-hidden="true"></i><small>Page '+a[2]+"</small></span></span>":""};

@@ -1,0 +1,6 @@
+qpdf WebAssembly — @neslinesli93/qpdf-wasm 0.3.1 (ISC)
+https://github.com/neslinesli93/qpdf-wasm/tree/a9a7f0aafa4ce373517fcdb3999e6311e76490c0
+NPM tarball SHA-512: pN6wK7JSq66dtmFpncxPAvuOrILm+sdrm1SI8ZKMCl3TSKKHQeCXoes4p8gXNez8dpEhZ0st+qeN4tLbeCm3kw==
+qpdf.js and qpdf.wasm are the unmodified release binaries.
+
+The build includes qpdf 12.2.0 (Apache-2.0), zlib 1.2.12 and libjpeg-turbo, generated with Emscripten 3.1.74. This software is based in part on the work of the Independent JPEG Group. Accompanying LICENSE, NOTICE and README.ijg files contain the original notices. The build pins each dependency commit in its Dockerfile.

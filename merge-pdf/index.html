@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f8f7fc">
+  <meta name="description" content="Combine PDF files privately on your device. Arrange files or individual pages, remove pages, and download a new PDF for free.">
+  <title>Merge PDF files online for free · pdfediting.pro</title>
+  <link rel="icon" href="../assets/ui/folio.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/ui/editor.css?v=9">
+  <link rel="stylesheet" href="../assets/ui/site.css?v=9">
+  <script defer src="../assets/ui/icons.js?v=6"></script>
+  <script defer src="../assets/ui/papers.js?v=8"></script>
+  <script defer src="../assets/ui/views.js?v=9"></script>
+  <script type="module" src="../assets/pdf/local.js?v=8"></script>
+  <script defer src="../assets/ui/blank-tools.js?v=9"></script>
+  <script defer src="../assets/ui/editor.js?v=9"></script>
+  <script defer src="../assets/previews/previews.js?v=4"></script>
+</head>
+<body>
+  <main id="folio-merge" data-stage="empty" aria-label="Merge PDF files">
+    <header class="folio-mast">
+      <div class="folio-brand"><span class="folio-logo" aria-hidden="true"><b></b><b></b><b></b></span><span>pdfediting<span class="brand-domain">.pro</span></span></div>
+      <span class="folio-privacy"><i data-lucide="shield-check" aria-hidden="true"></i><span class="privacy-long">On-device processing</span><span class="privacy-short">On this device</span></span>
+    </header>
+    <div class="folio-heading">
+      <div>
+        <h1>Merge PDF files</h1>
+        <p class="flow-sub flow-sub-files">Drag a file by its handle to move all its pages together.</p>
+        <p class="flow-sub flow-sub-pages">Drag a page by its handle, or tap the handle to choose a position.</p>
+      </div>
+      <span class="folio-fan" aria-hidden="true"><i></i><i></i><i></i></span>
+    </div>
+    <input id="folio-file-input" type="file" accept=".pdf,application/pdf" multiple hidden>
+    <div data-slot="workspace"></div>
+    <noscript><h1>Merge PDF files</h1><p>Enable JavaScript to arrange and merge PDF files on this device.</p></noscript>
+  </main>
+</body>
+</html>
