@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <meta name="theme-color" content="#f8f7fc">
+  <meta name="description" content="Insert blank pages at the beginning, at the end or between two pages. Match a neighboring page’s size or choose A4 or US Letter.">
+  <title>Add a blank page to a PDF · pdfediting.pro</title>
+  <link rel="icon" href="../assets/ui/folio.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/ui/editor.css?v=217aab1dd2dc">
+  <link rel="stylesheet" href="../assets/ui/site.css?v=217aab1dd2dc">
+  <link rel="stylesheet" href="../assets/ui/document-library.css?v=217aab1dd2dc">
+  <link rel="stylesheet" href="../merge-pdf/extract.css?v=217aab1dd2dc">
+  <link rel="stylesheet" href="../tools.css?v=217aab1dd2dc">
+  <link rel="stylesheet" href="../merge-pdf/tasks.css?v=217aab1dd2dc">
+  <link rel="stylesheet" href="../merge-pdf/navigation.css?v=217aab1dd2dc">
+  <link rel="stylesheet" href="../merge-pdf/export.css?v=217aab1dd2dc">
+  <link rel="stylesheet" href="../assets/ui/page-browser.css?v=217aab1dd2dc">
+  <script defer src="../assets/ui/icons.js?v=217aab1dd2dc"></script>
+  <script defer src="../assets/ui/papers.js?v=217aab1dd2dc"></script>
+  <script defer src="../assets/ui/views.js?v=217aab1dd2dc"></script>
+  <script type="module" src="../assets/pdf/local.js?v=217aab1dd2dc"></script>
+  <script defer src="../assets/ui/blank-tools.js?v=217aab1dd2dc"></script>
+  <script defer src="../assets/ui/document-library.js?v=217aab1dd2dc"></script>
+  <script defer src="../assets/ui/document-library-view.js?v=217aab1dd2dc"></script>
+  <script defer src="../merge-pdf/entry.js?v=217aab1dd2dc"></script>
+  <script defer src="../assets/ui/pdf-handoff.js?v=217aab1dd2dc"></script>
+  <script defer src="../assets/ui/tool-switcher.js?v=217aab1dd2dc"></script>
+  <script defer src="../merge-pdf/extract.js?v=217aab1dd2dc"></script>
+  <script defer src="../merge-pdf/navigation.js?v=217aab1dd2dc"></script>
+  <script type="module" src="../assets/ui/page-browser.js?v=217aab1dd2dc"></script>
+  <script defer src="../assets/ui/editor.js?v=217aab1dd2dc"></script>
+  <script defer src="../assets/previews/previews.js?v=217aab1dd2dc"></script>
+  <link rel="stylesheet" href="../shared.css?v=217aab1dd2dc">
+  <link rel="stylesheet" href="../assets/ui/tool-switcher.css?v=217aab1dd2dc">
+  <link rel="stylesheet" href="../merge-pdf/entry.css?v=217aab1dd2dc">
+</head>
+<body class="tool-page">
+  <header class="mast">
+    <div class="folio-mast">
+      <a class="folio-brand" href="../" aria-label="pdfediting.pro home"><span class="folio-logo" aria-hidden="true"><b></b><b></b><b></b></span><span>pdfediting<span class="brand-domain">.pro</span></span></a>
+      <nav class="site-links" aria-label="Main navigation">
+        <a class="site-help" href="#help-title">Help</a>
+        <details class="tools-fallback"><summary>PDF tools</summary><div>
+          <a href="../merge-pdf/">Merge PDF</a>
+          <a href="../split-pdf/">Split PDF</a>
+          <a href="../extract-pdf-pages/">Extract pages</a>
+          <a href="../delete-pages-from-pdf/">Delete pages</a>
+          <a href="../reorder-pdf-pages/">Reorder pages</a>
+          <a href="../add-blank-page-to-pdf/" aria-current="page">Add blank pages</a>
+          <a href="../remove-blank-pages-from-pdf/">Remove blank pages</a>
+        </div></details>
+      </nav>
+    </div>
+  </header>
+  <main class="tool-shell" id="folio-merge" data-task="insert" data-stage="empty" aria-label="Add blank pages">
+    <div class="folio-heading">
+      <div>
+        <h1>Add blank pages</h1>
+        <p class="flow-sub flow-sub-files">Choose Add blank pages to set the position and size.</p>
+        <p class="flow-sub flow-sub-pages">Choose how many pages to add and where.</p>
+      </div>
+      <span class="folio-fan" aria-hidden="true"><i></i><i></i><i></i></span>
+    </div>
+    <input id="folio-file-input" type="file" accept=".pdf,application/pdf" multiple hidden>
+    <div data-slot="workspace"></div>
+    <noscript><p class="tool-noscript">Enable JavaScript to use this editor on your device.</p></noscript>
+  </main>
+  <div class="tool-foot">
+    <span class="folio-privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 6-5 9-8 11-3-2-8-5-8-11V5Zm-4 9 3 3 5-5"/></svg>Files stay on your device</span>
+  </div>
+  <section class="help page-tool-help" aria-labelledby="help-title">
+    <div>
+      <h2 id="help-title" tabindex="-1">How to leave room for notes</h2>
+      <p>To add a sheet after the cover, choose After page, enter 1 and choose Insert pages. The original page 2 moves to position 3.</p>
+      <div class="page-tool-example"><span>2 pages + 1 blank</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg><strong>3 pages</strong></div>
+    </div>
+    <div class="help-details">
+      <details><summary>How do I match the paper size?</summary><p>Under Page size, choose Match adjacent page. For a fixed size, select A4 or US Letter.</p></details>
+      <details><summary>Can I insert a page from another PDF?</summary><p>Use <a href="../merge-pdf/">Merge PDF</a> to add the other file, then choose Pages to move its pages into place.</p></details>
+    </div>
+  </section>
+</body>
+</html>

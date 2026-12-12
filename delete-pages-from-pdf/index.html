@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <meta name="theme-color" content="#f8f7fc">
+  <meta name="description" content="Mark unwanted pages, remove them and check the remaining page count before downloading a copy. The original PDF stays unchanged.">
+  <title>Delete pages from a PDF · pdfediting.pro</title>
+  <link rel="icon" href="../assets/ui/folio.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/ui/editor.css?v=217aab1dd2dc">
+  <link rel="stylesheet" href="../assets/ui/site.css?v=217aab1dd2dc">
+  <link rel="stylesheet" href="../assets/ui/document-library.css?v=217aab1dd2dc">
+  <link rel="stylesheet" href="../merge-pdf/extract.css?v=217aab1dd2dc">
+  <link rel="stylesheet" href="../tools.css?v=217aab1dd2dc">
+  <link rel="stylesheet" href="../merge-pdf/tasks.css?v=217aab1dd2dc">
+  <link rel="stylesheet" href="../merge-pdf/navigation.css?v=217aab1dd2dc">
+  <link rel="stylesheet" href="../merge-pdf/export.css?v=217aab1dd2dc">
+  <link rel="stylesheet" href="../assets/ui/page-browser.css?v=217aab1dd2dc">
+  <script defer src="../assets/ui/icons.js?v=217aab1dd2dc"></script>
+  <script defer src="../assets/ui/papers.js?v=217aab1dd2dc"></script>
+  <script defer src="../assets/ui/views.js?v=217aab1dd2dc"></script>
+  <script type="module" src="../assets/pdf/local.js?v=217aab1dd2dc"></script>
+  <script defer src="../assets/ui/blank-tools.js?v=217aab1dd2dc"></script>
+  <script defer src="../assets/ui/document-library.js?v=217aab1dd2dc"></script>
+  <script defer src="../assets/ui/document-library-view.js?v=217aab1dd2dc"></script>
+  <script defer src="../merge-pdf/entry.js?v=217aab1dd2dc"></script>
+  <script defer src="../assets/ui/pdf-handoff.js?v=217aab1dd2dc"></script>
+  <script defer src="../assets/ui/tool-switcher.js?v=217aab1dd2dc"></script>
+  <script defer src="../merge-pdf/extract.js?v=217aab1dd2dc"></script>
+  <script defer src="../merge-pdf/navigation.js?v=217aab1dd2dc"></script>
+  <script type="module" src="../assets/ui/page-browser.js?v=217aab1dd2dc"></script>
+  <script defer src="../assets/ui/editor.js?v=217aab1dd2dc"></script>
+  <script defer src="../assets/previews/previews.js?v=217aab1dd2dc"></script>
+  <link rel="stylesheet" href="../shared.css?v=217aab1dd2dc">
+  <link rel="stylesheet" href="../assets/ui/tool-switcher.css?v=217aab1dd2dc">
+  <link rel="stylesheet" href="../merge-pdf/entry.css?v=217aab1dd2dc">
+</head>
+<body class="tool-page">
+  <header class="mast">
+    <div class="folio-mast">
+      <a class="folio-brand" href="../" aria-label="pdfediting.pro home"><span class="folio-logo" aria-hidden="true"><b></b><b></b><b></b></span><span>pdfediting<span class="brand-domain">.pro</span></span></a>
+      <nav class="site-links" aria-label="Main navigation">
+        <a class="site-help" href="#help-title">Help</a>
+        <details class="tools-fallback"><summary>PDF tools</summary><div>
+          <a href="../merge-pdf/">Merge PDF</a>
+          <a href="../split-pdf/">Split PDF</a>
+          <a href="../extract-pdf-pages/">Extract pages</a>
+          <a href="../delete-pages-from-pdf/" aria-current="page">Delete pages</a>
+          <a href="../reorder-pdf-pages/">Reorder pages</a>
+          <a href="../add-blank-page-to-pdf/">Add blank pages</a>
+          <a href="../remove-blank-pages-from-pdf/">Remove blank pages</a>
+        </div></details>
+      </nav>
+    </div>
+  </header>
+  <main class="tool-shell" id="folio-merge" data-task="delete" data-stage="empty" aria-label="Delete PDF pages">
+    <div class="folio-heading">
+      <div>
+        <h1>Delete PDF pages</h1>
+        <p class="flow-sub flow-sub-files">Open Pages to mark the pages you want to remove.</p>
+        <p class="flow-sub flow-sub-pages">Select pages to remove from your copy.</p>
+      </div>
+      <span class="folio-fan" aria-hidden="true"><i></i><i></i><i></i></span>
+    </div>
+    <input id="folio-file-input" type="file" accept=".pdf,application/pdf" multiple hidden>
+    <div data-slot="workspace"></div>
+    <noscript><p class="tool-noscript">Enable JavaScript to use this editor on your device.</p></noscript>
+  </main>
+  <div class="tool-foot">
+    <span class="folio-privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 6-5 9-8 11-3-2-8-5-8-11V5Zm-4 9 3 3 5-5"/></svg>Files stay on your device</span>
+  </div>
+  <section class="help page-tool-help" aria-labelledby="help-title">
+    <div>
+      <h2 id="help-title" tabindex="-1">Which pages will I keep?</h2>
+      <p>Mark the middle page of a three-page PDF. Choose Remove 1 page, then download the two pages that remain.</p>
+      <div class="page-tool-example"><span>Remove page 2</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg><strong>Pages 1 and 3</strong></div>
+    </div>
+    <div class="help-details">
+      <details><summary>Can I undo a removal?</summary><p>Choose Undo before downloading. Check the page order and the number of pages left in the copy.</p></details>
+      <details><summary>Why can’t I remove every page?</summary><p>A PDF needs at least one page. Leave a page unchecked, or choose <a href="../extract-pdf-pages/">Extract pages</a> if it’s easier to select the pages you want to keep.</p></details>
+    </div>
+  </section>
+</body>
+</html>
