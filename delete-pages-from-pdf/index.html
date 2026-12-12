@@ -6,34 +6,36 @@
   <meta name="theme-color" content="#f8f7fc">
   <meta name="description" content="Mark unwanted pages, remove them and check the remaining page count before downloading a copy. The original PDF stays unchanged.">
   <title>Delete pages from a PDF · pdfediting.pro</title>
+  <link rel="canonical" href="https://pdfediting.pro/delete-pages-from-pdf/">
+  <script defer src="../assets/ui/route.js?v=eab466d65e30"></script>
   <link rel="icon" href="../assets/ui/folio.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/ui/editor.css?v=217aab1dd2dc">
-  <link rel="stylesheet" href="../assets/ui/site.css?v=217aab1dd2dc">
-  <link rel="stylesheet" href="../assets/ui/document-library.css?v=217aab1dd2dc">
-  <link rel="stylesheet" href="../merge-pdf/extract.css?v=217aab1dd2dc">
-  <link rel="stylesheet" href="../tools.css?v=217aab1dd2dc">
-  <link rel="stylesheet" href="../merge-pdf/tasks.css?v=217aab1dd2dc">
-  <link rel="stylesheet" href="../merge-pdf/navigation.css?v=217aab1dd2dc">
-  <link rel="stylesheet" href="../merge-pdf/export.css?v=217aab1dd2dc">
-  <link rel="stylesheet" href="../assets/ui/page-browser.css?v=217aab1dd2dc">
-  <script defer src="../assets/ui/icons.js?v=217aab1dd2dc"></script>
-  <script defer src="../assets/ui/papers.js?v=217aab1dd2dc"></script>
-  <script defer src="../assets/ui/views.js?v=217aab1dd2dc"></script>
-  <script type="module" src="../assets/pdf/local.js?v=217aab1dd2dc"></script>
-  <script defer src="../assets/ui/blank-tools.js?v=217aab1dd2dc"></script>
-  <script defer src="../assets/ui/document-library.js?v=217aab1dd2dc"></script>
-  <script defer src="../assets/ui/document-library-view.js?v=217aab1dd2dc"></script>
-  <script defer src="../merge-pdf/entry.js?v=217aab1dd2dc"></script>
-  <script defer src="../assets/ui/pdf-handoff.js?v=217aab1dd2dc"></script>
-  <script defer src="../assets/ui/tool-switcher.js?v=217aab1dd2dc"></script>
-  <script defer src="../merge-pdf/extract.js?v=217aab1dd2dc"></script>
-  <script defer src="../merge-pdf/navigation.js?v=217aab1dd2dc"></script>
-  <script type="module" src="../assets/ui/page-browser.js?v=217aab1dd2dc"></script>
-  <script defer src="../assets/ui/editor.js?v=217aab1dd2dc"></script>
-  <script defer src="../assets/previews/previews.js?v=217aab1dd2dc"></script>
-  <link rel="stylesheet" href="../shared.css?v=217aab1dd2dc">
-  <link rel="stylesheet" href="../assets/ui/tool-switcher.css?v=217aab1dd2dc">
-  <link rel="stylesheet" href="../merge-pdf/entry.css?v=217aab1dd2dc">
+  <link rel="stylesheet" href="../assets/ui/editor.css?v=eab466d65e30">
+  <link rel="stylesheet" href="../assets/ui/site.css?v=eab466d65e30">
+  <link rel="stylesheet" href="../assets/ui/document-library.css?v=eab466d65e30">
+  <link rel="stylesheet" href="../merge-pdf/extract.css?v=eab466d65e30">
+  <link rel="stylesheet" href="../tools.css?v=eab466d65e30">
+  <link rel="stylesheet" href="../merge-pdf/tasks.css?v=eab466d65e30">
+  <link rel="stylesheet" href="../merge-pdf/navigation.css?v=eab466d65e30">
+  <link rel="stylesheet" href="../merge-pdf/export.css?v=eab466d65e30">
+  <link rel="stylesheet" href="../assets/ui/page-browser.css?v=eab466d65e30">
+  <script defer src="../assets/ui/icons.js?v=eab466d65e30"></script>
+  <script defer src="../assets/ui/papers.js?v=eab466d65e30"></script>
+  <script defer src="../assets/ui/views.js?v=eab466d65e30"></script>
+  <script type="module" src="../assets/pdf/local.js?v=eab466d65e30"></script>
+  <script defer src="../assets/ui/blank-tools.js?v=eab466d65e30"></script>
+  <script defer src="../assets/ui/document-library.js?v=eab466d65e30"></script>
+  <script defer src="../assets/ui/document-library-view.js?v=eab466d65e30"></script>
+  <script defer src="../merge-pdf/entry.js?v=eab466d65e30"></script>
+  <script defer src="../assets/ui/pdf-handoff.js?v=eab466d65e30"></script>
+  <script defer src="../assets/ui/tool-switcher.js?v=eab466d65e30"></script>
+  <script defer src="../merge-pdf/extract.js?v=eab466d65e30"></script>
+  <script defer src="../merge-pdf/navigation.js?v=eab466d65e30"></script>
+  <script type="module" src="../assets/ui/page-browser.js?v=eab466d65e30"></script>
+  <script defer src="../assets/ui/editor.js?v=eab466d65e30"></script>
+  <script defer src="../assets/previews/previews.js?v=eab466d65e30"></script>
+  <link rel="stylesheet" href="../shared.css?v=eab466d65e30">
+  <link rel="stylesheet" href="../assets/ui/tool-switcher.css?v=eab466d65e30">
+  <link rel="stylesheet" href="../merge-pdf/entry.css?v=eab466d65e30">
 </head>
 <body class="tool-page">
   <header class="mast">
@@ -71,13 +73,14 @@
   </div>
   <section class="help page-tool-help" aria-labelledby="help-title">
     <div>
-      <h2 id="help-title" tabindex="-1">Which pages will I keep?</h2>
-      <p>Mark the middle page of a three-page PDF. Choose Remove 1 page, then download the two pages that remain.</p>
-      <div class="page-tool-example"><span>Remove page 2</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg><strong>Pages 1 and 3</strong></div>
+      <h2 id="help-title" tabindex="-1">Check the page count</h2>
+      <p>Select pages 4 and 8 in a 10-page PDF. When “8 pages will remain” appears, choose Remove 2 pages, then Download 8 pages.</p>
+      <div class="page-tool-example"><span>Remove 2 of 10</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg><strong>8 pages left</strong></div>
     </div>
     <div class="help-details">
-      <details><summary>Can I undo a removal?</summary><p>Choose Undo before downloading. Check the page order and the number of pages left in the copy.</p></details>
-      <details><summary>Why can’t I remove every page?</summary><p>A PDF needs at least one page. Leave a page unchecked, or choose <a href="../extract-pdf-pages/">Extract pages</a> if it’s easier to select the pages you want to keep.</p></details>
+      <details><summary>What if I picked the wrong page?</summary><p>Uncheck that page or choose Clear to start over. If you already removed the pages, choose Undo before downloading.</p></details>
+      <details><summary>How do I find blank pages?</summary><p>Use <a href="../remove-blank-pages-from-pdf/">Remove blank pages</a> to scan your PDF. Review the matches and uncheck any blank sheets you want to keep.</p></details>
+      <details><summary>Why can’t I remove every page?</summary><p>Keep at least one page in your PDF. If you only need a few pages from a long document, use <a href="../extract-pdf-pages/">Extract pages</a> to pick the ones you want.</p></details>
     </div>
   </section>
 </body>
