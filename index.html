@@ -7,11 +7,11 @@
   <meta name="description" content="Use free PDF tools to merge files, split a PDF by range or chapter, extract, delete and reorder pages, or add and remove blank pages. Files stay on your device.">
   <title>PDF tools · pdfediting.pro</title>
   <link rel="canonical" href="https://pdfediting.pro/">
-  <script defer src="assets/ui/route.js?v=cb6ce57c1748"></script>
+  <script defer src="assets/ui/route.js?v=690e8d959630"></script>
   <link rel="icon" href="assets/ui/folio.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="home.css?v=cb6ce57c1748">
-  <script src="home.js?v=cb6ce57c1748" defer></script>
-  <link rel="stylesheet" href="shared.css?v=cb6ce57c1748">
+  <link rel="stylesheet" href="home.css?v=690e8d959630">
+  <script src="home.js?v=690e8d959630" defer></script>
+  <link rel="stylesheet" href="shared.css?v=690e8d959630">
 </head>
 <body id="top">
   <a class="skip" href="#tools">Skip to PDF tools</a>
@@ -47,7 +47,7 @@
     <div id="tools" class="tools wrap">
       <section class="intro" aria-labelledby="hero-title">
         <h1 id="hero-title">Merge &amp; split <span>PDF files.</span></h1>
-        <p>Combine PDFs into one file or split a document by page, range or chapter.</p>
+        <p>Combine files or split by page range.</p>
         <div class="hero-actions">
           <a class="button primary" href="merge-pdf/">
             <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 7V5q0-2 2-2h9q2 0 2 2v10q0 2-2 2h-3"/></svg>
@@ -86,7 +86,7 @@
               <path class="tick" d="M46.5 37h9"/>
             </svg>
             <span class="task-name">Delete pages</span>
-            <span class="task-copy">Remove pages you don’t need.</span>
+            <span class="task-copy">Select what to leave out.</span>
             <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
           </a>
           <a class="task-card" href="reorder-pdf-pages/">
@@ -127,16 +127,16 @@
         <div class="demo-head">
           <h2 id="demo-label">Try a sample</h2>
           <div class="segmented" role="group" aria-label="Sample action">
-            <button type="button" data-view="merge" aria-pressed="false" disabled>Merge</button>
-            <button type="button" data-view="split" aria-pressed="true" disabled>Split</button>
+            <button type="button" data-view="merge" aria-pressed="true" disabled>Merge</button>
+            <button type="button" data-view="split" aria-pressed="false" disabled>Split</button>
           </div>
         </div>
         <div class="desk">
-          <div class="spread" hidden>
+          <div class="spread">
             <img class="notes" src="assets/ui/upload-front.webp" alt="Field notes cover" width="300" height="405">
             <img class="appendix" src="assets/ui/upload-back.webp" alt="Appendix cover" width="300" height="405">
           </div>
-          <div class="split-sample">
+          <div class="split-sample" inert>
             <p id="cut-hint">Use the scissors to add or undo a cut.</p>
             <div class="result-pages" role="group" aria-label="Sample pages" aria-describedby="cut-hint">
               <div><img src="assets/ui/upload-front.webp" alt="Field notes cover" width="300" height="405"><span>1</span></div>
@@ -152,11 +152,11 @@
           </div>
         </div>
         <div class="demo-foot">
-          <div class="sample-caption" data-caption="merge" hidden>
+          <div class="sample-caption" data-caption="merge">
             <div><strong>1 PDF</strong><small>5 pages from 2 files</small></div>
             <a href="merge-pdf/#sample=field-notes">Open in Merge<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
-          <div class="sample-caption" data-caption="split">
+          <div class="sample-caption" data-caption="split" hidden>
             <div role="status" aria-atomic="true"><strong>2 PDFs</strong><small>Pages 1–3 · 4–5</small></div>
             <a href="split-pdf/#sample=field-notes&amp;ranges=1-3%2C4-5">Open in Split<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
@@ -173,23 +173,23 @@
         <div class="answers">
           <details>
             <summary>How do I save just a few pages?</summary>
-            <p>To save pages 1 and 3 in one PDF, use <a href="extract-pdf-pages/">Extract pages</a>. To save them as two files, use <a href="split-pdf/">Split PDF</a> and enter <strong>1, 3</strong> in Page ranges.</p>
+            <p>Use <a href="extract-pdf-pages/">Extract pages</a> to keep your selection in one PDF. To save each section as a separate file, use <strong>Page ranges</strong> in <a href="split-pdf/">Split PDF</a>.</p>
           </details>
           <details>
             <summary>How do I split a PDF into chapters?</summary>
-            <p>If the chapters have bookmarks, choose <strong>By bookmarks</strong> in <a href="split-pdf/">Split PDF</a>. Otherwise choose <strong>Page ranges</strong> and mark the end of each chapter with the scissors.</p>
+            <p>In <a href="split-pdf/">Split PDF</a>, choose <strong>By bookmarks</strong> if it appears. Otherwise, enter each chapter’s pages under <strong>Page ranges</strong>. For two chapters, try 1-8, 9-12 in a 12-page PDF.</p>
           </details>
           <details>
-            <summary>Where can I find my finished PDF?</summary>
-            <p>Check your browser’s downloads. When local storage is available, <a href="merge-pdf/">Merge PDF</a> also saves a copy in <strong>Your documents</strong> in this browser. Split files, extracted pages and PDFs unlocked with a password go straight to your downloads.</p>
+            <summary>Where are my finished files?</summary>
+            <p>Check your browser’s downloads. When local storage is available, <a href="merge-pdf/">Merge PDF</a> also keeps a copy in <strong>Your documents</strong>. Split and Extract only download the files.</p>
           </details>
           <details>
-            <summary>Does my PDF leave my device?</summary>
-            <p>No. Your browser processes the PDF on your device. On a shared computer, remove any saved copies from <strong>Your documents</strong> and your downloads when you finish.</p>
+            <summary>What if I use a shared computer?</summary>
+            <p>When you finish, remove any saved copies from <strong>Your documents</strong> and delete downloaded files from the computer.</p>
           </details>
           <details>
-            <summary>Can I use a password-protected PDF?</summary>
-            <p>Enter the password to open your file in <a href="merge-pdf/">Merge PDF</a>. The downloaded copy has no password, and the editor keeps it out of <strong>Your documents</strong>. For Split PDF, start with an unlocked PDF.</p>
+            <summary>Can I open a locked PDF?</summary>
+            <p>In <a href="merge-pdf/">Merge PDF</a>, enter the password when prompted. The downloaded copy has no password and stays out of <strong>Your documents</strong>. Split PDF needs an unlocked copy.</p>
           </details>
         </div>
       </div>
