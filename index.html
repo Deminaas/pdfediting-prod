@@ -7,11 +7,11 @@
   <meta name="description" content="Use free PDF tools to merge files, split a PDF by range or chapter, extract, delete and reorder pages, or add and remove blank pages. Files stay on your device.">
   <title>PDF tools · pdfediting.pro</title>
   <link rel="canonical" href="https://pdfediting.pro/">
-  <script defer src="assets/ui/route.js?v=69420812ef35"></script>
+  <script defer src="assets/ui/route.js?v=595fc9d5bb1b"></script>
   <link rel="icon" href="assets/ui/folio.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="home.css?v=69420812ef35">
-  <script src="home.js?v=69420812ef35" defer></script>
-  <link rel="stylesheet" href="shared.css?v=69420812ef35">
+  <link rel="stylesheet" href="home.css?v=595fc9d5bb1b">
+  <script src="home.js?v=595fc9d5bb1b" defer></script>
+  <link rel="stylesheet" href="shared.css?v=595fc9d5bb1b">
 </head>
 <body id="top">
   <a class="skip" href="#tools">Skip to PDF tools</a>
@@ -23,105 +23,77 @@
     <symbol id="arrow" viewBox="0 0 24 24">
       <path d="M4 12h16m-7-7 7 7-7 7"/>
     </symbol>
+    <symbol id="reorder" viewBox="0 0 24 24">
+      <path d="M7 20V4m-4 4 4-4 4 4m6-4v16m-4-4 4 4 4-4"/>
+    </symbol>
     <symbol id="shield" viewBox="0 0 24 24">
       <path d="M12 2c-2.6 2-5.3 2.8-8 3.3V12c0 4 3.3 7.7 8 10 4.7-2.3 8-6 8-10V5.3C17.3 4.8 14.6 4 12 2Z"/>
       <path d="m8.6 12 2.2 2.2 4.7-4.7"/>
-    </symbol>
-    <symbol id="paper" viewBox="0 0 26 34">
-      <path d="M3 1h14l8 8v22q0 2-2 2H3q-2 0-2-2V3q0-2 2-2Z"/>
-      <path d="M17 1v6q0 2 2 2h6" fill="white" fill-opacity=".72"/>
     </symbol>
   </svg>
 
   <header class="mast">
     <div class="wrap mast-inner">
       <a class="folio-brand" href="#top" aria-label="pdfediting.pro home"><span class="folio-logo" aria-hidden="true"><b></b><b></b><b></b></span><span>pdfediting<span class="brand-domain">.pro</span></span></a>
-      <nav aria-label="Main navigation">
-        <a href="#page-tools">Page tools</a>
-        <a href="#downloads">Help</a>
-      </nav>
+      <div class="site-links">
+        <span class="privacy-note"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>Files stay on your device</span>
+        <a class="site-help" href="#downloads">Help</a>
+      </div>
     </div>
   </header>
 
   <main>
     <div id="tools" class="tools wrap">
-      <section class="intro" aria-labelledby="hero-title">
-        <h1 id="hero-title">Merge &amp; split <span>PDF files.</span></h1>
-        <p>Combine files or split by page range.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="merge-pdf/">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 7V5q0-2 2-2h9q2 0 2 2v10q0 2-2 2h-3"/></svg>
-            Merge PDF
-          </a>
-          <a class="button secondary" href="split-pdf/">
-            <svg class="icon" aria-hidden="true"><use href="#scissors"/></svg>Split PDF
-          </a>
-        </div>
-        <p class="privacy-note"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>Your files stay on your device.</p>
-      </section>
+      <div class="intro">
+        <h1 id="hero-title">Organize your <span>PDFs</span></h1>
+        <p>Combine files, split a PDF or keep just the pages you need.</p>
+      </div>
 
-      <section id="page-tools" aria-labelledby="tools-title">
-        <h2 id="tools-title">Edit PDF pages</h2>
-        <div class="task-grid">
-          <a class="task-card" href="extract-pdf-pages/">
-            <svg aria-hidden="true" class="task-art extract" viewBox="0 0 68 54">
-              <use href="#paper" width="30" height="40" x="5" y="10" transform="rotate(-10 20 30)"/>
-              <use class="tint" href="#paper" width="30" height="40" x="21" y="4"/>
-              <path class="symbol" d="M30 22h12m-12 6h9"/>
-              <circle class="badge" cx="51" cy="36" r="10"/>
-              <path class="tick" d="m46 36 3.5 3.5L56 33"/>
-            </svg>
-            <span class="task-name">Extract pages</span>
-            <span class="task-copy">Save selected pages together.</span>
-            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
-          </a>
-          <a class="task-card" href="delete-pages-from-pdf/">
-            <svg aria-hidden="true" class="task-art delete" viewBox="0 0 68 54">
-              <use href="#paper" width="30" height="40" x="6" y="7"/>
-              <g transform="rotate(13 37 29)">
-                <use class="tint" href="#paper" width="30" height="40" x="22" y="9"/>
-                <path class="symbol" d="M30 26h13m-13 6h9"/>
-              </g>
-              <circle class="badge" cx="51" cy="37" r="10"/>
-              <path class="tick" d="M46.5 37h9"/>
-            </svg>
-            <span class="task-name">Delete pages</span>
-            <span class="task-copy">Select what to leave out.</span>
-            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
-          </a>
-          <a class="task-card" href="reorder-pdf-pages/">
-            <svg aria-hidden="true" class="task-art reorder" viewBox="0 0 68 54">
-              <use class="tint" href="#paper" width="24" height="31" x="3" y="11" transform="rotate(-7 15 26)"/>
-              <use href="#paper" width="24" height="31" x="39" y="13" transform="rotate(7 51 28)"/>
-              <path class="symbol" d="M28 9q8-7 17-2m-5-6 5 6-7 1M38 46q-8 7-17 2m5 5-5-5 7-2"/>
-            </svg>
-            <span class="task-name">Reorder pages</span>
-            <span class="task-copy">Drag pages into a new order.</span>
-            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
-          </a>
-          <a class="task-card" href="add-blank-page-to-pdf/">
-            <svg aria-hidden="true" class="task-art insert" viewBox="0 0 68 54">
-              <use class="tint" href="#paper" width="32" height="42" x="10" y="7" transform="rotate(-7 26 28)"/>
-              <use href="#paper" width="32" height="42" x="19" y="5"/>
-              <circle class="badge" cx="51" cy="36" r="10"/>
-              <path class="tick" d="M46 36h10m-5-5v10"/>
-            </svg>
-            <span class="task-name">Add blank pages</span>
-            <span class="task-copy">Insert new pages anywhere.</span>
-            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
-          </a>
-          <a class="task-card" href="remove-blank-pages-from-pdf/">
-            <svg aria-hidden="true" class="task-art blanks" viewBox="0 0 68 54">
-              <use class="tint" href="#paper" width="32" height="42" x="10" y="5"/>
-              <circle cx="41" cy="30" r="11.5"/>
-              <path class="symbol" d="m49 39 9 9M36.5 30h9"/>
-            </svg>
-            <span class="task-name">Remove blank pages</span>
-            <span class="task-copy">Find and review empty pages.</span>
-            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
-          </a>
-        </div>
-      </section>
+      <nav id="page-tools" class="task-grid" aria-label="PDF tools">
+        <a class="task-card" href="merge-pdf/">
+          <svg class="task-art merge" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 8V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-3 M5 7h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/></svg>
+          <span class="task-name">Merge PDF</span>
+          <span class="task-copy">Combine files into one PDF.</span>
+          <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <a class="task-card" href="split-pdf/">
+          <svg class="task-art split" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM8.2 8.2 20 20M8.2 15.8 20 4"/></svg>
+          <span class="task-name">Split PDF</span>
+          <span class="task-copy">Save ranges as separate PDFs.</span>
+          <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <a class="task-card" href="extract-pdf-pages/">
+          <svg class="task-art extract" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6M14 3l5 5v4M14 3v5h5m-6 9 2.5 2.5 6-6"/></svg>
+          <span class="task-name">Extract pages</span>
+          <span class="task-copy">Save selected pages in one PDF.</span>
+          <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <a class="task-card" href="delete-pages-from-pdf/">
+          <svg class="task-art delete" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m-10 0 1 13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-13M10 10v7m4-7v7"/></svg>
+          <span class="task-name">Delete pages</span>
+          <span class="task-copy">Remove unwanted pages.</span>
+          <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <a class="task-card" href="reorder-pdf-pages/">
+          <svg class="task-art reorder" aria-hidden="true" viewBox="0 0 24 24"><use href="#reorder"/></svg>
+          <span class="task-name">Reorder pages</span>
+          <span class="task-copy">Drag pages into a new order.</span>
+          <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <a class="task-card" href="add-blank-page-to-pdf/">
+          <svg class="task-art insert" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6M14 3l5 5v4M14 3v5h5m-6 9h8m-4-4v8"/></svg>
+          <span class="task-name">Add blank pages</span>
+          <span class="task-copy">Insert a blank page anywhere.</span>
+          <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <a class="task-card" href="remove-blank-pages-from-pdf/">
+          <svg class="task-art blanks" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6M14 3l5 5v4M14 3v5h5m-6 9h8"/></svg>
+          <span class="task-name">Remove blank pages</span>
+          <span class="task-copy">Find and review empty pages.</span>
+          <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      </nav>
+      <p class="privacy-note"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>Files stay on your device</p>
 
       <section class="demo" aria-labelledby="demo-label">
         <div class="demo-head">
@@ -132,9 +104,19 @@
           </div>
         </div>
         <div class="desk">
-          <div class="spread">
-            <img class="notes" src="assets/ui/upload-front.webp" alt="Field notes cover" width="300" height="405">
-            <img class="appendix" src="assets/ui/upload-back.webp" alt="Appendix cover" width="300" height="405">
+          <div class="spread" role="group" aria-label="Files to merge">
+            <div class="sample-file">
+              <img class="notes" src="assets/ui/upload-front.webp" alt="Field Notes" width="300" height="405">
+              <span>3 pages</span>
+            </div>
+            <button type="button" class="swap-files" aria-label="Swap files" aria-describedby="sample-order" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#reorder"/></svg>
+              Swap
+            </button>
+            <div class="sample-file">
+              <img class="appendix" src="assets/ui/upload-back.webp" alt="Appendix" width="300" height="405">
+              <span>2 pages</span>
+            </div>
           </div>
           <div class="split-sample" inert>
             <p id="cut-hint">Use the scissors to add or undo a cut.</p>
@@ -153,12 +135,16 @@
         </div>
         <div class="demo-foot">
           <div class="sample-caption" data-caption="merge">
-            <div><strong>1 PDF</strong><small>5 pages from 2 files</small></div>
-            <a href="merge-pdf/#sample=field-notes">Open in Merge<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <div class="merged-file">
+              <img src="assets/ui/upload-front.webp" width="300" height="405" alt="">
+              <div><strong>1 PDF</strong><small>5 pages</small></div>
+              <span id="sample-order" role="status" aria-atomic="true">Field Notes followed by Appendix</span>
+            </div>
+            <a href="merge-pdf/#sample=field-notes">Open sample in Merge<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
           <div class="sample-caption" data-caption="split" hidden>
             <div role="status" aria-atomic="true"><strong>2 PDFs</strong><small>Pages 1–3 · 4–5</small></div>
-            <a href="split-pdf/#sample=field-notes&amp;ranges=1-3%2C4-5">Open in Split<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="split-pdf/#sample=field-notes&amp;ranges=1-3%2C4-5">Open sample in Split<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
       </section>
@@ -198,7 +184,7 @@
 
   <footer class="wrap foot">
     <a class="folio-brand" href="#top" aria-label="pdfediting.pro home"><span class="folio-logo" aria-hidden="true"><b></b><b></b><b></b></span><span>pdfediting<span class="brand-domain">.pro</span></span></a>
-    <a class="back" href="#top">Back to top<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a class="back" href="#page-tools">Choose a PDF tool<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
   </footer>
 </body>
 </html>
