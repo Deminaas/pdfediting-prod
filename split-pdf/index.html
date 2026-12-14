@@ -7,18 +7,18 @@
   <title>Split PDF · pdfediting.pro</title>
   <meta name="description" content="Choose a PDF with two or more pages and split it into separate files by page range, group size or bookmark. Download individual PDFs or a ZIP on your device.">
   <link rel="canonical" href="https://pdfediting.pro/split-pdf/">
-  <script defer src="../assets/ui/route.js?v=595fc9d5bb1b"></script>
+  <script defer src="../assets/ui/route.js?v=7b08e081f368"></script>
   <link rel="icon" href="../assets/ui/folio.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./split.css?v=595fc9d5bb1b">
-  <link rel="stylesheet" href="./ranges.css?v=595fc9d5bb1b">
-  <link rel="stylesheet" href="../tools.css?v=595fc9d5bb1b">
-  <link rel="stylesheet" href="../assets/ui/page-browser.css?v=595fc9d5bb1b">
-  <script defer src="../assets/ui/pdf-handoff.js?v=595fc9d5bb1b"></script>
-  <script defer src="../assets/ui/tool-switcher.js?v=595fc9d5bb1b"></script>
-  <script type="module" src="../assets/ui/page-browser.js?v=595fc9d5bb1b"></script>
-  <script type="module" src="./split.js?v=595fc9d5bb1b"></script>
-  <link rel="stylesheet" href="../shared.css?v=595fc9d5bb1b">
-  <link rel="stylesheet" href="../assets/ui/tool-switcher.css?v=595fc9d5bb1b">
+  <link rel="stylesheet" href="./split.css?v=7b08e081f368">
+  <link rel="stylesheet" href="./ranges.css?v=7b08e081f368">
+  <link rel="stylesheet" href="../tools.css?v=7b08e081f368">
+  <link rel="stylesheet" href="../assets/ui/page-browser.css?v=7b08e081f368">
+  <script defer src="../assets/ui/pdf-handoff.js?v=7b08e081f368"></script>
+  <script defer src="../assets/ui/tool-switcher.js?v=7b08e081f368"></script>
+  <script type="module" src="../assets/ui/page-browser.js?v=7b08e081f368"></script>
+  <script type="module" src="./split.js?v=7b08e081f368"></script>
+  <link rel="stylesheet" href="../shared.css?v=7b08e081f368">
+  <link rel="stylesheet" href="../assets/ui/tool-switcher.css?v=7b08e081f368">
 </head>
 <body class="tool-page">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -48,6 +48,7 @@
             <a href="../reorder-pdf-pages/">Reorder pages</a>
             <a href="../add-blank-page-to-pdf/">Add blank pages</a>
             <a href="../remove-blank-pages-from-pdf/">Remove blank pages</a>
+            <a href="../pdf-to-png/">PDF to PNG</a>
           </div>
         </details>
       </nav>
@@ -168,6 +169,7 @@
         <details><summary>When can I split by chapter?</summary><p><strong>By bookmarks</strong> appears if a top-level bookmark points past page 1. Pages before the first chapter form a separate file. The copies omit bookmarks and custom page labels.</p></details>
         <details><summary>Which PDFs can I use?</summary><p>Use an unlocked copy without interactive forms, signatures or attachments. If shared graphics can’t be separated safely, the download stops.</p><p>Splitting keeps the text and images on each included page. It doesn’t redact them.</p></details>
         <details><summary>How do I rejoin the files?</summary><p>Download the parts and open them together in <a href="../merge-pdf/">Merge PDF</a>. If you already chose <strong>Open in Merge</strong> for one part, use Add files in that tab to add the others.</p></details>
+        <details><summary>Can I turn a range into images?</summary><p>Set your range here, then select <a href="../pdf-to-png/">PDF to PNG</a> and choose Open with selection. A range like 4–6 gives you three images. Skipped pages stay unchecked.</p></details>
       </div>
     </section>
   </main>
