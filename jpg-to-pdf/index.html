@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#f8f7fc">
+  <title>JPG to PDF Converter – Combine Photos in One PDF Online</title>
+  <meta name="description" content="Convert JPG to PDF on your device. Combine photos in one document, change their order, rotate images and choose a page size and margins before downloading.">
+  <link rel="canonical" href="https://pdfediting.pro/jpg-to-pdf/">
+  <link rel="icon" href="../assets/ui/folio.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../tools.css?v=d874d5366361">
+  <link rel="stylesheet" href="../shared.css?v=d874d5366361">
+  <link rel="stylesheet" href="../assets/ui/tool-switcher.css?v=d874d5366361">
+  <link rel="stylesheet" href="../assets/ui/image-converter.css?v=d874d5366361">
+  <link rel="stylesheet" href="../assets/ui/photo-converter.css?v=d874d5366361">
+  <script defer src="../assets/ui/route.js?v=d874d5366361"></script>
+  <script defer src="../assets/ui/pdf-handoff.js?v=d874d5366361"></script>
+  <script defer src="../assets/ui/tool-switcher.js?v=d874d5366361"></script>
+  <script type="module" src="../assets/ui/photo-converter.js?v=d874d5366361"></script>
+</head>
+<body class="tool-page" data-format="jpg">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="replace-file" viewBox="0 0 24 24"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M7 10h6M10 7v6"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="rotate" viewBox="0 0 24 24"><path d="M21 10a9 9 0 1 0-2 8M21 4v6h-6"/></symbol>
+    <symbol id="grip" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="9" cy="5" r="1.7"/><circle cx="15" cy="5" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="19" r="1.7"/><circle cx="15" cy="19" r="1.7"/></g></symbol>
+    <symbol id="remove" viewBox="0 0 24 24"><path d="M3 5h18M9 5V3h6v2M5 5l1 16h12l1-16M10 10v7m4-7v7"/></symbol>
+    <symbol id="undo-icon" viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M3 9h12a6 6 0 0 1 0 12h-2"/></symbol>
+    <symbol id="sort-icon" viewBox="0 0 24 24"><path d="M6 3v18m-4-4 4 4 4-4m3-7 3-7h1l3 7m-6-2h5m-6 6h7l-7 7h7"/></symbol>
+  </svg>
+  <a class="skip" href="#tool">Skip to JPG to PDF</a>
+  <header class="mast">
+    <div class="folio-mast">
+      <a class="folio-brand" href="../" aria-label="pdfediting.pro home"><span class="folio-logo" aria-hidden="true"><b></b><b></b><b></b></span><span>pdfediting<span class="brand-domain">.pro</span></span></a>
+      <nav class="site-links" aria-label="Main navigation">
+        <a class="site-help" href="#help-title">Help</a>
+        <details class="tools-fallback">
+          <summary>PDF tools</summary>
+          <div>
+            <a href="../merge-pdf/">Merge PDF</a>
+            <a href="../split-pdf/">Split PDF</a>
+            <a href="../extract-pdf-pages/">Extract pages</a>
+            <a href="../delete-pages-from-pdf/">Delete pages</a>
+            <a href="../reorder-pdf-pages/">Reorder pages</a>
+            <a href="../add-blank-page-to-pdf/">Add blank pages</a>
+            <a href="../remove-blank-pages-from-pdf/">Remove blank pages</a>
+            <a href="../pdf-to-png/">PDF to PNG</a>
+            <a href="../pdf-to-jpg/">PDF to JPG</a>
+            <a href="../jpg-to-pdf/" aria-current="page">JPG to PDF</a>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+  <main id="tool">
+    <div class="tool-shell">
+      <input id="photo-files" type="file" accept=".jpg,.jpeg,image/jpeg" multiple hidden>
+      <input id="replacement-file" type="file" accept=".jpg,.jpeg,image/jpeg" hidden>
+      <noscript>Enable JavaScript to convert photos on this device.</noscript>
+      <p id="notice" role="alert" tabindex="-1" hidden></p>
+      <section id="entry" class="entry" aria-labelledby="tool-title">
+        <div class="entry-actions">
+          <h1 id="tool-title" tabindex="-1">JPG to PDF</h1>
+          <p class="flow-entry-description">Turn one or more JPGs into a single PDF. Each photo gets its own page.</p>
+          <div class="action-row">
+            <button type="button" class="primary" id="choose-file"><svg class="ico" aria-hidden="true"><use href="#plus"/></svg>Add JPG files</button>
+            <button type="button" class="try-sample" id="sample">Try sample</button>
+          </div>
+          <button type="button" class="quiet" id="restore" hidden>Undo removal</button>
+          <p class="flow-drop-caption">or drop your JPGs here</p>
+        </div>
+        <div class="sample-art" aria-hidden="true">
+          <div class="art-file"><div class="art-picture"><img src="../assets/ui/upload-back.webp" width="300" height="405" alt=""><img src="../assets/ui/upload-front.webp" width="300" height="405" alt=""></div>JPGs</div>
+          <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg>
+          <div class="art-file"><div class="art-stack"><img src="../assets/ui/upload-front.webp" width="300" height="405" alt=""></div>PDF</div>
+        </div>
+      </section>
+      <div id="opening" hidden><span id="opening-label" role="status"></span><button class="quiet" id="stop-open">Cancel</button></div>
+      <section id="workspace" aria-label="PDF pages" hidden>
+        <header class="folio-heading">
+          <div id="file-title"><p id="photo-tip"></p></div>
+          <span class="folio-fan" aria-hidden="true"><i></i><i></i><i></i></span>
+        </header>
+        <div class="file-row">
+          <div class="photo-stats" aria-live="polite"><strong id="photo-count"></strong><span id="pdf-size"></span></div>
+          <button type="button" class="quiet" id="undo" hidden><svg class="ico" aria-hidden="true"><use href="#undo-icon"/></svg>Undo</button>
+          <button type="button" class="quiet" id="sort-photos" aria-label="Sort by name" title="Sort by name (A–Z)" hidden><svg class="ico" aria-hidden="true"><use href="#sort-icon"/></svg><span>Sort by name</span></button>
+          <button type="button" class="outline" id="add-images"><svg class="ico" aria-hidden="true"><use href="#plus"/></svg><span>Add JPGs</span></button>
+        </div>
+        <section class="gallery" aria-label="Arrange photos">
+          <details id="skipped" hidden>
+            <summary><span id="skipped-count"></span><span class="review-label">Review</span><svg class="ico" aria-hidden="true"><use href="#next"/></svg></summary>
+            <p></p>
+            <ul></ul>
+            <button type="button" class="quiet" id="dismiss-skipped"></button>
+          </details>
+          <form id="pager" hidden>
+            <div class="paging">
+              <label for="jump" class="paging">Page<input id="jump" type="text" inputmode="numeric" enterkeyhint="go" maxlength="8" autocomplete="off" aria-describedby="total jump-error"></label>
+              <span id="total"></span>
+              <button type="submit" class="primary" id="jump-go" hidden>Go</button>
+            </div>
+            <div class="paging">
+              <button type="button" id="prev" class="icon-btn prev" aria-label="Previous pages"><svg class="ico" aria-hidden="true"><use href="#next"/></svg></button>
+              <span id="batch"></span>
+              <button type="button" id="next-pages" class="icon-btn" aria-label="Next pages"><svg class="ico" aria-hidden="true"><use href="#next"/></svg></button>
+            </div>
+          </form>
+          <p class="error" id="jump-error" role="status"></p>
+          <div id="photo-list"></div>
+          <p class="sr-only" id="edit-status" role="status"></p>
+        </section>
+        <div class="image-options">
+          <button type="button" id="settings-toggle" aria-expanded="false" aria-controls="image-settings">
+            Page settings<span id="settings-summary"></span><svg class="ico" aria-hidden="true"><use href="#next"/></svg>
+          </button>
+          <section class="settings" id="image-settings" aria-label="Page settings">
+            <div class="setting" role="group" aria-labelledby="page-size-label">
+              <span class="setting-label" id="page-size-label">Page size</span>
+              <div class="choices">
+                <label><input type="radio" name="size" value="fit" checked><span>Fit image</span></label>
+                <label><input type="radio" name="size" value="a4"><span>A4</span></label>
+                <label><input type="radio" name="size" value="letter"><span>Letter</span></label>
+              </div>
+            </div>
+            <div class="setting" role="group" aria-labelledby="margin-label">
+              <span class="setting-label" id="margin-label">Margins</span>
+              <div class="choices">
+                <label><input type="radio" name="margin" value="0" checked><span>None</span></label>
+                <label><input type="radio" name="margin" value="18"><span>¼ in</span></label>
+                <label><input type="radio" name="margin" value="36"><span>½ in</span></label>
+              </div>
+            </div>
+            <p class="hint" id="paper-size" aria-live="polite"></p>
+          </section>
+        </div>
+        <div class="export">
+          <label class="photo-name" for="filename"><span>File name</span><span class="photo-field"><input type="text" id="filename" maxlength="110" autocomplete="off" spellcheck="false"><span>.pdf</span></span></label>
+          <div id="progress-box" hidden><label for="progress" id="progress-label"></label><progress id="progress"></progress></div>
+          <button class="primary" id="save"><svg class="ico" aria-hidden="true"><use href="#download"/></svg><span>Download PDF<span id="save-count"></span></span></button>
+          <button class="outline" id="cancel" hidden>Cancel</button>
+          <p role="status" id="result"></p>
+        </div>
+      </section>
+    </div>
+    <div class="tool-foot">
+      <span class="folio-privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 6-5 9-8 11-3-2-8-5-8-11V5Zm-4 9 3 3 5-5"/></svg>Files stay on your device</span>
+    </div>
+    <section class="help" aria-labelledby="help-title">
+      <div>
+        <h2 id="help-title" tabindex="-1">How to combine JPGs into one PDF</h2>
+        <p>Choose <strong>Add JPG files</strong> and select your photos together. The numbers above the previews show the page order.</p>
+        <p>Choose Sort by name to put numbered scans in order. To move one photo, drag its dotted handle or tap it and enter a page number. Check the previews, then choose <strong>Download PDF</strong>.</p>
+        <div class="range-example"><code>3 JPGs</code><svg aria-hidden="true"><use href="#arrow"/></svg><strong>1 PDF with 3 pages</strong></div>
+      </div>
+      <div class="help-details">
+        <details><summary>How can I avoid white edges?</summary><p>Choose Fit image and set Margins to None. Each page matches its photo’s proportions. For printing on A4 or Letter, the page turns to match the photo. Extra space stays white so the entire image fits without cropping.</p></details>
+        <details><summary>Does converting a JPG reduce its quality?</summary><p>The PDF uses the original JPEG image without compressing it again. Changing the page size changes the print dimensions. It keeps the same number of pixels. Colors in CMYK photos can look different across PDF viewers.</p></details>
+        <details><summary>Can I use photos from my phone?</summary><p>Yes. Both .jpg and .jpeg work. If your camera saves HEIC files, export a JPEG copy first. Check each preview and use the curved arrow to turn a sideways photo clockwise.</p></details>
+        <details><summary>How many images can I combine?</summary><p>Add up to 100 images totaling 100 MiB. Each JPG can be up to 50 MiB and 50 megapixels. On a phone with limited memory, try smaller groups and combine the PDFs afterward.</p></details>
+        <details><summary>Can I add a photo to an existing PDF?</summary><p>Arrange your photos here, then open <a href="../merge-pdf/">Merge PDF</a> and choose Open as PDF. Add the existing document in the new tab and place the photos where you want them.</p></details>
+        <details><summary>Can I turn PDF pages back into photos?</summary><p>Use <a href="../pdf-to-jpg/">PDF to JPG</a> to save a picture of each page, including any margins. Keep the original photos if you need their exact pixels or camera information.</p></details>
+      </div>
+    </section>
+  </main>
+  <dialog id="move-dialog" aria-labelledby="move-title">
+    <form id="move-form">
+      <h2 id="move-title">Move photo</h2>
+      <label for="move-position">Move to page <span id="move-range"></span></label>
+      <input type="number" id="move-position" min="1" inputmode="numeric" enterkeyhint="done" required autofocus>
+      <div class="action-row"><button type="button" class="quiet" id="move-cancel">Cancel</button><button class="primary" id="move-submit">Move</button></div>
+    </form>
+  </dialog>
+  <dialog id="photo-preview" aria-labelledby="view-title">
+    <header>
+      <button class="icon-btn prev" id="view-prev" aria-label="Previous page"><svg class="ico" aria-hidden="true"><use href="#next"/></svg></button>
+      <h2 id="view-title"></h2>
+      <button class="icon-btn" id="view-next" aria-label="Next page"><svg class="ico" aria-hidden="true"><use href="#next"/></svg></button>
+      <button class="icon-btn" id="close" aria-label="Close preview" autofocus><svg class="ico" aria-hidden="true"><use href="#x"/></svg></button>
+    </header>
+    <div id="photo-stage"></div>
+    <footer><div class="preview-info"><span id="preview-name"></span><span id="preview-size"></span></div><button class="quiet" id="view-rotate"><svg class="ico" aria-hidden="true"><use href="#rotate"/></svg>Rotate</button></footer>
+  </dialog>
+</body>
+</html>
