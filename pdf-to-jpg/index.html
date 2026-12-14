@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#f8f7fc">
+  <title>PDF to JPG Converter – Save PDF Pages as JPEG Images</title>
+  <meta name="description" content="Turn selected pages into JPEG images with this PDF to JPG converter. Adjust quality, check the file size and download a single JPG or a ZIP on your device.">
+  <link rel="canonical" href="https://pdfediting.pro/pdf-to-jpg/">
+  <link rel="icon" href="../assets/ui/folio.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../tools.css?v=abf8365d7675">
+  <link rel="stylesheet" href="../shared.css?v=abf8365d7675">
+  <link rel="stylesheet" href="../assets/ui/tool-switcher.css?v=abf8365d7675">
+  <link rel="stylesheet" href="../assets/ui/page-browser.css?v=abf8365d7675">
+  <link rel="stylesheet" href="../assets/ui/image-converter.css?v=abf8365d7675">
+  <script defer src="../assets/ui/route.js?v=abf8365d7675"></script>
+  <script defer src="../assets/ui/pdf-handoff.js?v=abf8365d7675"></script>
+  <script defer src="../assets/ui/tool-switcher.js?v=abf8365d7675"></script>
+  <script type="module" src="../assets/ui/page-browser.js?v=abf8365d7675"></script>
+  <script type="module" src="../assets/ui/image-converter.js?v=abf8365d7675"></script>
+</head>
+<body class="tool-page" data-format="jpg">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="replace-file" viewBox="0 0 24 24"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M7 10h6M10 7v6"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+  </svg>
+  <a class="skip" href="#tool">Skip to PDF to JPG</a>
+  <header class="mast">
+    <div class="folio-mast">
+      <a class="folio-brand" href="../" aria-label="pdfediting.pro home"><span class="folio-logo" aria-hidden="true"><b></b><b></b><b></b></span><span>pdfediting<span class="brand-domain">.pro</span></span></a>
+      <nav class="site-links" aria-label="Main navigation">
+        <a class="site-help" href="#help-title">Help</a>
+        <details class="tools-fallback">
+          <summary>PDF tools</summary>
+          <div>
+            <a href="../merge-pdf/">Merge PDF</a>
+            <a href="../split-pdf/">Split PDF</a>
+            <a href="../extract-pdf-pages/">Extract pages</a>
+            <a href="../delete-pages-from-pdf/">Delete pages</a>
+            <a href="../reorder-pdf-pages/">Reorder pages</a>
+            <a href="../add-blank-page-to-pdf/">Add blank pages</a>
+            <a href="../remove-blank-pages-from-pdf/">Remove blank pages</a>
+            <a href="../pdf-to-png/">PDF to PNG</a>
+            <a href="../pdf-to-jpg/" aria-current="page">PDF to JPG</a>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+  <main id="tool">
+    <div class="tool-shell">
+      <input id="pdf-file" type="file" accept=".pdf,application/pdf" hidden>
+      <noscript>Enable JavaScript to convert pages on this device.</noscript>
+      <p id="notice" role="alert" tabindex="-1" hidden></p>
+      <section id="entry" class="entry" aria-labelledby="tool-title">
+        <div class="entry-actions">
+          <h1 id="tool-title" tabindex="-1">PDF to JPG</h1>
+          <p class="flow-entry-description">Convert PDF to JPG and check the file size as you adjust quality. Save one page or download several in a ZIP.</p>
+          <div class="action-row">
+            <button type="button" class="primary" id="choose-file"><svg class="ico" aria-hidden="true"><use href="#plus"/></svg>Choose PDF</button>
+            <button type="button" class="try-sample" id="sample">Try sample PDF</button>
+          </div>
+          <p class="flow-drop-caption">or drop your PDF here</p>
+        </div>
+        <div class="sample-art" aria-hidden="true">
+          <div class="art-file"><div class="art-stack"><img src="../assets/ui/upload-back.webp" width="300" height="405" alt=""></div>PDF</div>
+          <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg>
+          <div class="art-file"><div class="art-picture"><img src="../assets/ui/upload-back.webp" width="300" height="405" alt=""></div>JPG</div>
+        </div>
+      </section>
+      <div id="opening" hidden><span role="status">Opening PDF…</span><button class="quiet" id="stop-open">Cancel</button></div>
+      <section id="workspace" aria-label="JPG settings" hidden>
+        <header class="folio-heading">
+          <div id="file-title"><p>Save each selected page as a JPG image.</p></div>
+          <span class="folio-fan" aria-hidden="true"><i></i><i></i><i></i></span>
+        </header>
+        <div class="file-row">
+          <div class="file-meta">
+            <svg class="ico" aria-hidden="true"><use href="#doc"/></svg>
+            <span id="file-name"></span><span id="page-count"></span>
+          </div>
+          <button type="button" class="outline" id="replace"><svg class="ico" aria-hidden="true"><use href="#replace-file"/></svg><span>Change PDF</span></button>
+        </div>
+        <section class="gallery" aria-label="Page selection">
+          <div class="selection-tools">
+            <div class="gallery-head">
+              <h2 id="selected" aria-live="polite">
+                <span id="selection-count"></span>
+                <button type="button" id="review-selected" aria-haspopup="dialog" hidden></button>
+              </h2>
+              <button type="button" class="quiet" id="fix-range" hidden>Fix page range</button>
+              <div id="selection-actions">
+                <button class="quiet" id="all">Select all</button>
+                <label class="quiet" id="group-picker" hidden>
+                  Select range<svg class="ico" aria-hidden="true"><use href="#next"/></svg>
+                  <select id="group-range" aria-label="Select a page range"></select>
+                </label>
+                <button class="quiet" id="clear">Clear</button>
+              </div>
+            </div>
+            <div id="range-box">
+              <label for="ranges">Pages to save</label>
+              <input id="ranges" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" enterkeyhint="done" aria-describedby="range-help range-error">
+              <p class="hint" id="range-help"></p>
+              <p id="range-error" class="error" role="status"></p>
+              <button type="button" class="quiet" id="undo-range" hidden>Restore selection</button>
+            </div>
+          </div>
+          <form id="pager" hidden>
+            <button type="button" class="quiet" id="browse" aria-label="Browse pages"><svg class="ico" aria-hidden="true"><use href="#grid"/></svg><span>Browse<span class="browse-word"> pages</span></span></button>
+            <div class="paging">
+              <button type="button" class="icon-btn prev" id="prev" aria-label="Previous pages"><svg class="ico" aria-hidden="true"><use href="#next"/></svg></button>
+              <label for="jump">Go to</label><input id="jump" type="text" aria-label="Go to page" inputmode="numeric" enterkeyhint="go" maxlength="8" autocomplete="off" aria-describedby="total jump-error"><span id="total"></span>
+              <button type="button" class="icon-btn" id="more" aria-label="Next pages"><svg class="ico" aria-hidden="true"><use href="#next"/></svg></button>
+              <button type="submit" class="primary" id="jump-go" hidden>Go</button>
+            </div>
+          </form>
+          <p class="error" id="jump-error" role="status"></p>
+          <div id="thumbs"></div>
+        </section>
+        <div class="image-options">
+          <button type="button" id="settings-toggle" aria-expanded="false" aria-controls="image-settings">
+            Image settings<span id="settings-summary"></span><svg class="ico" aria-hidden="true"><use href="#next"/></svg>
+          </button>
+          <section class="settings" id="image-settings" aria-label="Image settings">
+            <div class="setting" role="group" aria-labelledby="dpi-label">
+              <span class="setting-label" id="dpi-label">Resolution</span>
+              <div class="choices">
+                <label><input type="radio" name="dpi" value="72"><span>72 dpi</span></label>
+                <label><input type="radio" name="dpi" value="150" checked><span>150 dpi</span></label>
+                <label><input type="radio" name="dpi" value="300"><span>300 dpi</span></label>
+              </div>
+            </div>
+            <div class="setting" role="group" aria-labelledby="quality-label">
+              <span class="setting-label" id="quality-label">JPG quality</span>
+              <div class="choices quality-options">
+                <label><input type="radio" name="quality" value="65"><span>Smaller</span></label>
+                <label><input type="radio" name="quality" value="85" checked><span>Balanced</span></label>
+                <label><input type="radio" name="quality" value="95"><span>High</span></label>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div class="export">
+          <div class="output-details">
+            <p id="dimensions" class="hint" aria-live="polite"></p>
+            <button class="quiet" type="button" id="quality-preview">
+              <svg class="ico" aria-hidden="true"><use href="#zoom"/></svg>
+              <span id="quality-page">Preview</span>
+              <span id="jpg-size" role="status"></span>
+            </button>
+          </div>
+          <p class="hint" id="unlocked" hidden>Downloaded images won’t be password-protected.</p>
+          <div id="progress-box" hidden><label for="progress" id="progress-label"></label><progress id="progress"></progress></div>
+          <button class="primary" id="save" aria-describedby="range-error"><svg class="ico" aria-hidden="true"><use href="#download"/></svg><span></span></button>
+          <button class="outline" id="cancel" hidden>Cancel</button>
+          <p id="result" role="status" aria-atomic="true"></p>
+        </div>
+      </section>
+    </div>
+    <div class="tool-foot">
+      <span class="folio-privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 6-5 9-8 11-3-2-8-5-8-11V5Zm-4 9 3 3 5-5"/></svg>Files stay on your device</span>
+    </div>
+    <section class="help" aria-labelledby="help-title">
+      <div>
+        <h2 id="help-title" tabindex="-1">How to make a smaller JPG</h2>
+        <p>Choose <strong>Smaller</strong> under JPG quality. The size next to Preview is for the first selected page. Open the preview and choose Actual size to check fine print.</p>
+        <p>If the file is still too large, lower the resolution and check the size again.</p>
+        <div class="range-example"><code>150 dpi</code><svg aria-hidden="true"><use href="#arrow"/></svg><strong>72 dpi</strong><span>Fewer pixels per page</span></div>
+      </div>
+      <div class="help-details">
+        <details><summary>Are JPG and JPEG the same format?</summary><p>Yes. Both extensions refer to JPEG images. This tool saves each page with a .jpg extension and its original page number.</p></details>
+        <details><summary>How do I find and save one page?</summary><p>Enter its number in Pages to save and choose Download JPG. To find a page in a long PDF, open Browse pages, search for text and choose Show page. Open the thumbnail and choose Download page to save it without changing your selection.</p></details>
+        <details><summary>What changes when I adjust quality?</summary><p>JPG quality controls compression. High keeps more detail and usually makes a larger file. Resolution controls the pixel dimensions. Changes apply to all selected pages, even when you make them in the preview.</p></details>
+        <details><summary>Which format works best for text and logos?</summary><p>JPG works well for photos. Compression can blur the edges of letters or logos. For sharp lines or a transparent background, use <a href="../pdf-to-png/">PDF to PNG</a>. JPG fills empty areas with white.</p></details>
+        <details><summary>Can I save just the photos inside my PDF?</summary><p>Each image includes the whole visible page, including its text and margins. To keep the original text selectable, save the pages together with <a href="../extract-pdf-pages/">Extract pages</a> or as separate PDFs with <a href="../split-pdf/">Split PDF</a>.</p></details>
+        <details><summary>How do I save a long PDF in batches?</summary><p>For more than 1,000 pages, use Select range to pick a group or enter your own range in Pages to save. Click the selected count to review just those pages. Download each group separately.</p><p>The PDF can be up to 200 MiB. Each ZIP holds up to 1,000 JPGs or 256 MiB, whichever comes first. If a ZIP is too large, try fewer pages. Oversized pages are scaled to fit 12 megapixels and 8,192 pixels per side.</p></details>
+      </div>
+    </section>
+  </main>
+  <dialog id="password-dialog" aria-labelledby="password-title">
+    <form id="unlock">
+      <h2 id="password-title">This PDF needs a password</h2>
+      <label for="password">Document password</label>
+      <input type="password" id="password" autocomplete="off" required aria-describedby="password-error">
+      <p id="password-error" class="error" role="alert"></p>
+      <div class="action-row"><button type="button" class="quiet" id="password-cancel">Cancel</button><button class="primary">Open PDF</button></div>
+    </form>
+  </dialog>
+  <dialog id="viewer" aria-labelledby="view-title">
+    <header>
+      <label id="view-selection" class="transparent"><input type="checkbox" id="view-check"><span>Selected</span></label>
+      <button class="icon-btn prev" id="view-prev" aria-label="Previous page"><svg class="ico" aria-hidden="true"><use href="#next"/></svg></button>
+      <h2 id="view-title"></h2>
+      <button class="icon-btn" id="view-next" aria-label="Next page"><svg class="ico" aria-hidden="true"><use href="#next"/></svg></button>
+      <button class="icon-btn" id="close" aria-label="Close preview" autofocus><svg class="ico" aria-hidden="true"><use href="#x"/></svg></button>
+    </header>
+    <div id="image-scroll"><img alt="" hidden><p id="view-message" role="status"></p></div>
+    <footer>
+      <div id="view-info" role="status"></div>
+      <label id="view-quality-label">
+        <span class="quality-full">Quality for all pages</span>
+        <span class="quality-short">All pages</span>
+        <select id="view-quality" aria-label="JPG quality for all pages">
+          <option value="65">Smaller</option>
+          <option value="85" selected>Balanced</option>
+          <option value="95">High</option>
+        </select>
+        <svg class="ico" aria-hidden="true"><use href="#next"/></svg>
+      </label>
+      <button id="enlarge" class="quiet" aria-pressed="false">Actual size</button>
+      <button id="save-page" class="primary"><svg class="ico" aria-hidden="true"><use href="#download"/></svg><span>Download page</span></button>
+    </footer>
+  </dialog>
+</body>
+</html>

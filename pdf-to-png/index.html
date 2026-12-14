@@ -8,19 +8,21 @@
   <meta name="description" content="Save any page as an image with this PDF to PNG converter. Select pages, set the resolution and download one PNG or a ZIP archive. Your PDF stays on your device.">
   <link rel="canonical" href="https://pdfediting.pro/pdf-to-png/">
   <link rel="icon" href="../assets/ui/folio.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../tools.css?v=7b08e081f368">
-  <link rel="stylesheet" href="../shared.css?v=7b08e081f368">
-  <link rel="stylesheet" href="../assets/ui/tool-switcher.css?v=7b08e081f368">
-  <link rel="stylesheet" href="../assets/ui/page-browser.css?v=7b08e081f368">
-  <link rel="stylesheet" href="../assets/ui/image-converter.css?v=7b08e081f368">
-  <script defer src="../assets/ui/route.js?v=7b08e081f368"></script>
-  <script defer src="../assets/ui/pdf-handoff.js?v=7b08e081f368"></script>
-  <script defer src="../assets/ui/tool-switcher.js?v=7b08e081f368"></script>
-  <script type="module" src="../assets/ui/page-browser.js?v=7b08e081f368"></script>
-  <script type="module" src="../assets/ui/image-converter.js?v=7b08e081f368"></script>
+  <link rel="stylesheet" href="../tools.css?v=abf8365d7675">
+  <link rel="stylesheet" href="../shared.css?v=abf8365d7675">
+  <link rel="stylesheet" href="../assets/ui/tool-switcher.css?v=abf8365d7675">
+  <link rel="stylesheet" href="../assets/ui/page-browser.css?v=abf8365d7675">
+  <link rel="stylesheet" href="../assets/ui/image-converter.css?v=abf8365d7675">
+  <script defer src="../assets/ui/route.js?v=abf8365d7675"></script>
+  <script defer src="../assets/ui/pdf-handoff.js?v=abf8365d7675"></script>
+  <script defer src="../assets/ui/tool-switcher.js?v=abf8365d7675"></script>
+  <script type="module" src="../assets/ui/page-browser.js?v=abf8365d7675"></script>
+  <script type="module" src="../assets/ui/image-converter.js?v=abf8365d7675"></script>
 </head>
 <body class="tool-page" data-format="png">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="replace-file" viewBox="0 0 24 24"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/></symbol>
     <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
     <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M7 10h6M10 7v6"/></symbol>
@@ -46,6 +48,7 @@
             <a href="../add-blank-page-to-pdf/">Add blank pages</a>
             <a href="../remove-blank-pages-from-pdf/">Remove blank pages</a>
             <a href="../pdf-to-png/" aria-current="page">PDF to PNG</a>
+            <a href="../pdf-to-jpg/">PDF to JPG</a>
           </div>
         </details>
       </nav>
@@ -74,63 +77,80 @@
       </section>
       <div id="opening" hidden><span role="status">Opening PDF…</span><button class="quiet" id="stop-open">Cancel</button></div>
       <section id="workspace" aria-label="PNG settings" hidden>
-        <header class="file-row">
-          <div id="file-title"><p><span id="file-name"></span><span id="page-count"></span></p></div>
-          <button type="button" class="outline" id="replace">Change PDF</button>
+        <header class="folio-heading">
+          <div id="file-title"><p>Save each selected page as a PNG image.</p></div>
+          <span class="folio-fan" aria-hidden="true"><i></i><i></i><i></i></span>
         </header>
-        <div class="work-grid">
-          <div id="range-box">
-            <label for="ranges">Pages to save</label>
-            <input id="ranges" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" enterkeyhint="done" aria-describedby="range-help range-error">
-            <p class="hint" id="range-help"></p>
-            <p id="range-error" class="error" role="status"></p>
-            <button type="button" class="quiet" id="undo-range" hidden>Restore selection</button>
+        <div class="file-row">
+          <div class="file-meta">
+            <svg class="ico" aria-hidden="true"><use href="#doc"/></svg>
+            <span id="file-name"></span><span id="page-count"></span>
           </div>
-          <section class="gallery" aria-label="Page selection">
+          <button type="button" class="outline" id="replace"><svg class="ico" aria-hidden="true"><use href="#replace-file"/></svg><span>Change PDF</span></button>
+        </div>
+        <section class="gallery" aria-label="Page selection">
+          <div class="selection-tools">
             <div class="gallery-head">
-              <h2 id="selected" aria-live="polite"></h2>
+              <h2 id="selected" aria-live="polite">
+                <span id="selection-count"></span>
+                <button type="button" id="review-selected" aria-haspopup="dialog" hidden></button>
+              </h2>
               <button type="button" class="quiet" id="fix-range" hidden>Fix page range</button>
-              <div id="selection-actions"><button class="quiet" id="all">Select all</button><button class="quiet" id="clear">Clear</button></div>
+              <div id="selection-actions">
+                <button class="quiet" id="all">Select all</button>
+                <label class="quiet" id="group-picker" hidden>
+                  Select range<svg class="ico" aria-hidden="true"><use href="#next"/></svg>
+                  <select id="group-range" aria-label="Select a page range"></select>
+                </label>
+                <button class="quiet" id="clear">Clear</button>
+              </div>
             </div>
-            <form id="pager" hidden>
-              <button type="button" class="quiet" id="browse"><svg class="ico" aria-hidden="true"><use href="#grid"/></svg>Browse pages</button>
-              <div class="paging">
-                <button type="button" class="icon-btn prev" id="prev" aria-label="Previous pages"><svg class="ico" aria-hidden="true"><use href="#next"/></svg></button>
-                <label for="jump">Go to</label><input id="jump" type="text" aria-label="Go to page" inputmode="numeric" enterkeyhint="go" maxlength="8" autocomplete="off" aria-describedby="total jump-error"><span id="total"></span>
-                <button type="button" class="icon-btn" id="more" aria-label="Next pages"><svg class="ico" aria-hidden="true"><use href="#next"/></svg></button>
-                <button type="submit" class="primary" id="jump-go" hidden>Go</button>
+            <div id="range-box">
+              <label for="ranges">Pages to save</label>
+              <input id="ranges" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" enterkeyhint="done" aria-describedby="range-help range-error">
+              <p class="hint" id="range-help"></p>
+              <p id="range-error" class="error" role="status"></p>
+              <button type="button" class="quiet" id="undo-range" hidden>Restore selection</button>
+            </div>
+          </div>
+          <form id="pager" hidden>
+            <button type="button" class="quiet" id="browse" aria-label="Browse pages"><svg class="ico" aria-hidden="true"><use href="#grid"/></svg><span>Browse<span class="browse-word"> pages</span></span></button>
+            <div class="paging">
+              <button type="button" class="icon-btn prev" id="prev" aria-label="Previous pages"><svg class="ico" aria-hidden="true"><use href="#next"/></svg></button>
+              <label for="jump">Go to</label><input id="jump" type="text" aria-label="Go to page" inputmode="numeric" enterkeyhint="go" maxlength="8" autocomplete="off" aria-describedby="total jump-error"><span id="total"></span>
+              <button type="button" class="icon-btn" id="more" aria-label="Next pages"><svg class="ico" aria-hidden="true"><use href="#next"/></svg></button>
+              <button type="submit" class="primary" id="jump-go" hidden>Go</button>
+            </div>
+          </form>
+          <p class="error" id="jump-error" role="status"></p>
+          <div id="thumbs"></div>
+        </section>
+        <div class="image-options">
+          <button type="button" id="settings-toggle" aria-expanded="false" aria-controls="image-settings">
+            Image settings<span id="settings-summary"></span><svg class="ico" aria-hidden="true"><use href="#next"/></svg>
+          </button>
+          <section class="settings" id="image-settings" aria-label="Image settings">
+            <div class="setting" role="group" aria-labelledby="dpi-label">
+              <span class="setting-label" id="dpi-label">Resolution</span>
+              <div class="choices">
+                <label><input type="radio" name="dpi" value="72"><span>72 dpi</span></label>
+                <label><input type="radio" name="dpi" value="150" checked><span>150 dpi</span></label>
+                <label><input type="radio" name="dpi" value="300"><span>300 dpi</span></label>
               </div>
-            </form>
-            <p class="error" id="jump-error" role="status"></p>
-            <div id="thumbs"></div>
+            </div>
+            <label class="transparent"><input id="transparent" type="checkbox">Transparent background</label>
           </section>
-          <div class="image-options">
-            <button type="button" id="settings-toggle" aria-expanded="false" aria-controls="image-settings">
-              Image settings<span id="settings-summary"></span><svg class="ico" aria-hidden="true"><use href="#next"/></svg>
-            </button>
-            <section class="settings" id="image-settings" aria-label="Image settings">
-              <fieldset>
-                <legend>Resolution</legend>
-                <div class="choices">
-                  <label><input type="radio" name="dpi" value="72"><span>72 dpi</span></label>
-                  <label><input type="radio" name="dpi" value="150" checked><span>150 dpi</span></label>
-                  <label><input type="radio" name="dpi" value="300"><span>300 dpi</span></label>
-                </div>
-                <p id="dimensions" class="hint" aria-live="polite"></p>
-              </fieldset>
-              <div>
-                <label class="transparent"><input id="transparent" type="checkbox">Transparent background</label>
-                <p id="transparency-hint" class="hint" hidden>White areas drawn in the PDF stay white.</p>
-              </div>
-            </section>
+        </div>
+        <div class="export">
+          <div class="output-details">
+            <p id="dimensions" class="hint" aria-live="polite"></p>
+            <p id="transparency-hint" class="hint" hidden>White areas drawn in the PDF stay white.</p>
           </div>
-          <div class="export">
-            <p class="hint" id="unlocked" hidden>Downloaded images won’t be password-protected.</p>
-            <div id="progress-box" hidden><label for="progress" id="progress-label"></label><progress id="progress"></progress></div>
-            <button class="primary" id="save" aria-describedby="range-error"><svg class="ico" aria-hidden="true"><use href="#download"/></svg><span></span></button>
-            <button class="outline" id="cancel" hidden>Cancel</button>
-            <p id="result" role="status" aria-atomic="true"></p>
-          </div>
+          <p class="hint" id="unlocked" hidden>Downloaded images won’t be password-protected.</p>
+          <div id="progress-box" hidden><label for="progress" id="progress-label"></label><progress id="progress"></progress></div>
+          <button class="primary" id="save" aria-describedby="range-error"><svg class="ico" aria-hidden="true"><use href="#download"/></svg><span></span></button>
+          <button class="outline" id="cancel" hidden>Cancel</button>
+          <p id="result" role="status" aria-atomic="true"></p>
         </div>
       </section>
     </div>
@@ -146,7 +166,8 @@
       <div class="help-details">
         <details><summary>Which resolution should I choose?</summary><p>Use 150 dpi for everyday use, 72 dpi for small previews or 300 dpi for fine print. Increasing the resolution won’t restore details missing from a scan. Large sheets are scaled down to fit 12 megapixels and 8,192 pixels per side.</p></details>
         <details><summary>Can I make the background transparent?</summary><p>In the image settings, turn on <strong>Transparent background</strong>. The checkerboard shows where the image will be clear. White areas painted into a scan or graphic stay white.</p></details>
-        <details><summary>How do I save just one page without a ZIP?</summary><p>Open the preview below a thumbnail. Choose Download page to save just that PNG. Your selection stays the same.</p></details>
+        <details><summary>How do I save just one page without a ZIP?</summary><p>Open a thumbnail and choose Download page to save just that PNG. Your selection stays the same.</p></details>
+        <details><summary>How can I make a photo-heavy page smaller?</summary><p>Try <a href="../pdf-to-jpg/">PDF to JPG</a> and choose Smaller in the quality settings. Keep PNG if you need a transparent background.</p></details>
         <details><summary>What are the file limits?</summary><p>Open one PDF up to 200 MiB. A ZIP can hold up to 1,000 images and 256 MiB here. If your device runs low on memory, use smaller ranges or a lower resolution.</p></details>
         <details><summary>Can I keep the text selectable?</summary><p>Each PNG is a picture of the entire page. To keep pages together as a PDF, use <a href="../extract-pdf-pages/">Extract pages</a>. For separate PDF files, use <a href="../split-pdf/">Split PDF</a>.</p></details>
       </div>
